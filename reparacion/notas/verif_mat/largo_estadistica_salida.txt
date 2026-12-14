@@ -1,0 +1,59 @@
+==============================================================================
+largo_estadistica.py · TK-72B444035688 · recalculo de notas/02b_horizonte_largo.md
+Python 3.13.3 · numpy 2.5.2 · scipy 1.15.3
+Bootstrap: 10000 remuestreos, semilla 20261213, percentil 2,5 / 97,5
+==============================================================================
+sha256 de los CSV de experimentos/resultados_largo/ en INICIO (paso 0) (6 ficheros):
+  28ce87191d53bdad31969a947aabf855be336f98e84a055f9d16bfb757875cae  acc100_por_ciclo.csv
+  3774dc7ff00e4a8f8477d785f3bc28812e9e6a9b6eebcab3ffdf2da07961bc56  pareado_ON_menos_OFF_por_semilla.csv
+  bc9447796811c6fc942c500dc19b6d54fb300ce6fd7ae45b89f1c5b83b8231e7  pareado_ON_menos_OFF_resumen.csv
+  236fd45178b6dd409393043861d08d86cdc057b4f79568dc1ed86b29d3bd152c  resumen_nivel.csv
+  2b75fd633ff3c0ff86596f9d390bb8c132bb4d41bdd5177ae0a0eb267a5c17fd  resumen_semilla_nivel.csv
+  450406c47a9d21e6241efa4d32df0e8431e932e3d09a10f66b3a67e27b6f2b6e  series_ciclo.csv
+Serie acc100: 64 combinaciones semilla-nivel-brazo, longitud [1501] (ciclos 0..1500)
+Doc parseado: tabla por semilla 48 filas, medias 6, pareadas 4, meseta 6
+Granularidad: 33.00 % de valores acc100 son multiplos de 0,01; 100.00 % son multiplos de 1/300
+  70% OFF: DE recuperacion ddof=0 = 7.6844, ddof=1 = 8.2150, doc = 8.2
+  70% ON100: DE recuperacion ddof=0 = 7.0463, ddof=1 = 7.5328, doc = 7.5
+  70% ON_full: DE recuperacion ddof=0 = 7.0463, ddof=1 = 7.5328, doc = 7.5
+  90% OFF: DE recuperacion ddof=0 = 14.1847, ddof=1 = 15.1641, doc = 15.2
+  90% ON100: DE recuperacion ddof=0 = 22.1593, ddof=1 = 23.6893, doc = 23.7
+  90% ON_full: DE recuperacion ddof=0 = 18.0061, ddof=1 = 19.2493, doc = 19.2
+  70% ON100-OFF ciclos por semilla: [22, -94, 0, -14, 120, -213, -76, -452] (n=8)
+
+Pruebas (ON - OFF; n = semillas; p = bilateral)
+  70% ON100    recuperacion final (pp)                       n=8 +7 -1 0:0 media=+5.5672 DE=7.4534 p_signo=0.0703 p_wil_scipy=0.0391 p_wil_enum=0.0391 IC95=[+1.3910, +10.8076]
+      avisos scipy: sin avisos
+  70% ON_full  recuperacion final (pp)                       n=8 +7 -1 0:0 media=+5.5672 DE=7.4534 p_signo=0.0703 p_wil_scipy=0.0391 p_wil_enum=0.0391 IC95=[+1.3910, +10.8076]
+      avisos scipy: sin avisos
+  90% ON100    recuperacion final (pp)                       n=8 +6 -2 0:0 media=+9.3045 DE=16.4329 p_signo=0.2891 p_wil_scipy=0.1953 p_wil_enum=0.1953 IC95=[-1.2363, +19.9544]
+      avisos scipy: sin avisos
+  90% ON_full  recuperacion final (pp)                       n=8 +8 -0 0:0 media=+23.7224 DE=12.4890 p_signo=0.0078 p_wil_scipy=0.0078 p_wil_enum=0.0078 IC95=[+15.5741, +31.7389]
+      avisos scipy: sin avisos
+  70% ON100    media ciclos 1201-1500 (pp acc100)            n=8 +8 -0 0:0 media=+3.1994 DE=1.9854 p_signo=0.0078 p_wil_scipy=0.0078 p_wil_enum=0.0078 IC95=[+1.9290, +4.5101]
+      avisos scipy: sin avisos
+  70% ON_full  media ciclos 1201-1500 (pp acc100)            n=8 +8 -0 0:0 media=+3.1994 DE=1.9854 p_signo=0.0078 p_wil_scipy=0.0078 p_wil_enum=0.0078 IC95=[+1.9290, +4.5101]
+      avisos scipy: sin avisos
+  90% ON100    media ciclos 1201-1500 (pp acc100)            n=8 +6 -2 0:0 media=+2.1300 DE=7.1214 p_signo=0.2891 p_wil_scipy=0.3828 p_wil_enum=0.3828 IC95=[-2.6612, +6.5315]
+      avisos scipy: sin avisos
+  90% ON_full  media ciclos 1201-1500 (pp acc100)            n=8 +8 -0 0:0 media=+8.8803 DE=5.0683 p_signo=0.0078 p_wil_scipy=0.0078 p_wil_enum=0.0078 IC95=[+5.4832, +11.9600]
+      avisos scipy: sin avisos
+  70% ON100    [sensibilidad] media ciclos 1200-1500 (301 valores) n=8 +8 -0 0:0 media=+3.2056 DE=1.9887 p_signo=0.0078 p_wil_scipy=0.0078 p_wil_enum=0.0078 IC95=[+1.9366, +4.5206]
+      avisos scipy: sin avisos
+  70% ON_full  [sensibilidad] media ciclos 1200-1500 (301 valores) n=8 +8 -0 0:0 media=+3.2056 DE=1.9887 p_signo=0.0078 p_wil_scipy=0.0078 p_wil_enum=0.0078 IC95=[+1.9366, +4.5206]
+      avisos scipy: sin avisos
+  90% ON100    [sensibilidad] media ciclos 1200-1500 (301 valores) n=8 +6 -2 0:0 media=+2.1311 DE=7.1167 p_signo=0.2891 p_wil_scipy=0.3828 p_wil_enum=0.3828 IC95=[-2.6568, +6.5328]
+      avisos scipy: sin avisos
+  90% ON_full  [sensibilidad] media ciclos 1200-1500 (301 valores) n=8 +8 -0 0:0 media=+8.8832 DE=5.0725 p_signo=0.0078 p_wil_scipy=0.0078 p_wil_enum=0.0078 IC95=[+5.4816, +11.9631]
+      avisos scipy: sin avisos
+sha256 de los CSV de experimentos/resultados_largo/ en FIN (paso 0 repetido al terminar) (6 ficheros):
+  28ce87191d53bdad31969a947aabf855be336f98e84a055f9d16bfb757875cae  acc100_por_ciclo.csv
+  3774dc7ff00e4a8f8477d785f3bc28812e9e6a9b6eebcab3ffdf2da07961bc56  pareado_ON_menos_OFF_por_semilla.csv
+  bc9447796811c6fc942c500dc19b6d54fb300ce6fd7ae45b89f1c5b83b8231e7  pareado_ON_menos_OFF_resumen.csv
+  236fd45178b6dd409393043861d08d86cdc057b4f79568dc1ed86b29d3bd152c  resumen_nivel.csv
+  2b75fd633ff3c0ff86596f9d390bb8c132bb4d41bdd5177ae0a0eb267a5c17fd  resumen_semilla_nivel.csv
+  450406c47a9d21e6241efa4d32df0e8431e932e3d09a10f66b3a67e27b6f2b6e  series_ciclo.csv
+CAMBIOS en CSV durante la verificacion: ninguno
+
+Cifras verificadas: 479 · OK: 478 · DISCREPANCIA: 1
+  DISCREPANCIA [S7 limitaciones] doc §7 'cada punto de acc100 vale 0,01': doc=0,01 · recalculado=33.0 % multiplos de 0,01; 100.0 % multiplos de 1/300 · tol=texto
