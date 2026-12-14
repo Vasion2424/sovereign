@@ -1,0 +1,29 @@
+# Caché y binarios
+__pycache__/
+*.pyc
+*.npy
+*.npz
+*.pt
+
+# Logs y temporales
+*.log
+det_run*/
+_tmp_*/
+resultados_quick/
+resultados_log_completo.txt
+ti_tmp/
+
+# Copias locales del código original (anclado: no afecta a sovereign_original/)
+/experimentos/Sovereign_MLP_math_MVP.py
+/notas/verif_mat/Sovereign_MLP_math_MVP.py
+
+# Documentos internos de revisión
+/notas/04_revision_seguridad.md
+/notas/04b_revision_seguridad_final.md
+/notas/04b_ti_metadatos.md
+
+# Secretos
+.env
+.env.*
+*.key
+*.pem

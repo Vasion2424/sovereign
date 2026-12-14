@@ -1,0 +1,12 @@
+Regression --post-cycles (default values, post=300, 8 seeds, levels 50/70/90)
+Date: 2026-12-13T23:25:42-03:00
+Command: py -3.13 -X utf8 reparacion_experimento.py --outdir experimentos/det_run_check/
+Result: 6/6 CSV files with sha256 identical to experimentos/resultados/
+
+CSV                                sha256 resultados/                                                 sha256 det_run_check/
+acc100_por_ciclo                   685e72cd88c2f2e07b0b12010c862017daa17e4be039835f74cbac41add339cb   685e72cd88c2f2e07b0b12010c862017daa17e4be039835f74cbac41add339cb OK
+pareado_ON_menos_OFF_por_semilla   ad7df2c6e6486fb6669832583f0cdc59327d7ebdfc22fa31e40ef0edda93caa0   ad7df2c6e6486fb6669832583f0cdc59327d7ebdfc22fa31e40ef0edda93caa0 OK
+pareado_ON_menos_OFF_resumen       8f56d2eb9740337340116195ced3ea16fad7496e7956a7309154d531a17b21da   8f56d2eb9740337340116195ced3ea16fad7496e7956a7309154d531a17b21da OK
+resumen_nivel                      5435c9d1c83e9fb6f9feb47c3432f292e8afe1cf21f464bdab9bd0d6d9c81592   5435c9d1c83e9fb6f9feb47c3432f292e8afe1cf21f464bdab9bd0d6d9c81592 OK
+resumen_semilla_nivel              2d95afc3be5aae4a6cb15fe43e8930b407115072a4c1b63411177c1c0d8cb83a   2d95afc3be5aae4a6cb15fe43e8930b407115072a4c1b63411177c1c0d8cb83a OK
+series_ciclo                       84c53aad198c619b3f569a181a3d1d999c644c3a46f49b28297b409ded41ae06   84c53aad198c619b3f569a181a3d1d999c644c3a46f49b28297b409ded41ae06 OK

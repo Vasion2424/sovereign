@@ -1,0 +1,99 @@
+LOG OF THE SAFE-IMPORT REGRESSION AND THE --control EXTENSION (TK-5CFB2F26926F)
+Date: 2026-12-13/14 (local time of the run)
+Interpreter: py -3.13 -X utf8 (Python 3.13.3, Windows 10)
+Script: experimentos/reparacion_experimento.py (original loaded from sovereign_original/Sovereign_MLP_math_MVP.py via importlib)
+Backup taken before the change (outside the project): sha256 8a1c6375a3566a04e4f02996e0b5b73988bff42dd992d69c8d57e75f0be7db1b
+
+## Regression 1: post=300 (default values, 8 seeds, levels 50/70/90)
+Command: py -3.13 -X utf8 experimentos/reparacion_experimento.py --outdir experimentos/_tmp_reg300   (duration 96.5 s)
+Hash table:
+CSV                                 sha256 reference                                                  sha256 new                                                        status
+acc100_por_ciclo                    685e72cd88c2f2e07b0b12010c862017daa17e4be039835f74cbac41add339cb  685e72cd88c2f2e07b0b12010c862017daa17e4be039835f74cbac41add339cb  OK
+pareado_ON_menos_OFF_por_semilla    ad7df2c6e6486fb6669832583f0cdc59327d7ebdfc22fa31e40ef0edda93caa0  ad7df2c6e6486fb6669832583f0cdc59327d7ebdfc22fa31e40ef0edda93caa0  OK
+pareado_ON_menos_OFF_resumen        8f56d2eb9740337340116195ced3ea16fad7496e7956a7309154d531a17b21da  8f56d2eb9740337340116195ced3ea16fad7496e7956a7309154d531a17b21da  OK
+resumen_nivel                       5435c9d1c83e9fb6f9feb47c3432f292e8afe1cf21f464bdab9bd0d6d9c81592  5435c9d1c83e9fb6f9feb47c3432f292e8afe1cf21f464bdab9bd0d6d9c81592  OK
+resumen_semilla_nivel               2d95afc3be5aae4a6cb15fe43e8930b407115072a4c1b63411177c1c0d8cb83a  2d95afc3be5aae4a6cb15fe43e8930b407115072a4c1b63411177c1c0d8cb83a  OK
+series_ciclo                        84c53aad198c619b3f569a181a3d1d999c644c3a46f49b28297b409ded41ae06  84c53aad198c619b3f569a181a3d1d999c644c3a46f49b28297b409ded41ae06  OK
+=> 6/6 identical
+
+## Regression 2: post=1500, levels 70 and 90 (repetition, second determinism run)
+Command: py -3.13 -X utf8 experimentos/reparacion_experimento.py --post-cycles 1500 --niveles 70 90 --outdir experimentos/_tmp_reg1500b   (duration 242.5 s)
+Hash table:
+CSV                                 sha256 reference                                                  sha256 new                                                        status
+acc100_por_ciclo                    28ce87191d53bdad31969a947aabf855be336f98e84a055f9d16bfb757875cae  28ce87191d53bdad31969a947aabf855be336f98e84a055f9d16bfb757875cae  OK
+pareado_ON_menos_OFF_por_semilla    3774dc7ff00e4a8f8477d785f3bc28812e9e6a9b6eebcab3ffdf2da07961bc56  3774dc7ff00e4a8f8477d785f3bc28812e9e6a9b6eebcab3ffdf2da07961bc56  OK
+pareado_ON_menos_OFF_resumen        bc9447796811c6fc942c500dc19b6d54fb300ce6fd7ae45b89f1c5b83b8231e7  bc9447796811c6fc942c500dc19b6d54fb300ce6fd7ae45b89f1c5b83b8231e7  OK
+resumen_nivel                       236fd45178b6dd409393043861d08d86cdc057b4f79568dc1ed86b29d3bd152c  236fd45178b6dd409393043861d08d86cdc057b4f79568dc1ed86b29d3bd152c  OK
+resumen_semilla_nivel               2b75fd633ff3c0ff86596f9d390bb8c132bb4d41bdd5177ae0a0eb267a5c17fd  2b75fd633ff3c0ff86596f9d390bb8c132bb4d41bdd5177ae0a0eb267a5c17fd  OK
+series_ciclo                        450406c47a9d21e6241efa4d32df0e8431e932e3d09a10f66b3a67e27b6f2b6e  450406c47a9d21e6241efa4d32df0e8431e932e3d09a10f66b3a67e27b6f2b6e  OK
+=> 6/6 identical
+
+Note: before the control arms were added, the same regression 2 was run (duration 302.0 s, output experimentos/_tmp_reg1500); it was also 6/6 identical.
+
+## PNG regeneration (no metadata)
+The PNG files in resultados/ and resultados_largo/ were copied from the temporary folders of the regressions (savefig with metadata={"Software": None}).
+Check: no PNG contains the string "Software" (0 of 10). After copying, the CSV files in resultados/ and resultados_largo/ still have the same reference hashes (6/6 and 6/6).
+repair_results.json was NOT replaced: it contains tiempo_s (which changes on every run); its data do not change.
+
+## Control --control (8 seeds, levels 70 and 90, 1500 cycles): existing arms vs. resultados_largo/
+Command: py -3.13 -X utf8 experimentos/reparacion_experimento.py --control   (duration 395.2 s)
+The 6 full CSV files are NOT identical to resultados_largo/ because the control adds the NODMG and OFF_noCREAR rows (the columns are the same).
+Row-by-row comparison per arm (same columns and values):
+  series_ciclo: header_equal=True rows_ref=7296 rows_control=7296 sha_ref=c7c35b83c23a1ae5.. sha_ctrl=c7c35b83c23a1ae5.. IDENTICAL
+  acc100_por_ciclo: header_equal=True rows_ref=72048 rows_control=72048 sha_ref=b4a9cdf37971939f.. sha_ctrl=b4a9cdf37971939f.. IDENTICAL
+  resumen_semilla_nivel: header_equal=True rows_ref=48 rows_control=48 sha_ref=ef8b170450264fc4.. sha_ctrl=ef8b170450264fc4.. IDENTICAL
+  resumen_nivel: header_equal=True rows_ref=6 rows_control=6 sha_ref=3a97af58caa43c32.. sha_ctrl=3a97af58caa43c32.. IDENTICAL
+  pareado_ON_menos_OFF_por_semilla: header_equal=True rows_ref=286 rows_control=286 sha_ref=a963cdac0ad0ce6d.. sha_ctrl=a963cdac0ad0ce6d.. IDENTICAL
+  pareado_ON_menos_OFF_resumen: header_equal=True rows_ref=36 rows_control=36 sha_ref=869e661062ae0c4b.. sha_ctrl=869e661062ae0c4b.. IDENTICAL
+=> 6/6 tables identical for OFF, ON100 and ON_full (and their paired ON-OFF tables)
+
+## Final status
+Regression 300: 6/6. Regression 1500: 6/6. Control: 6/6 OFF/ON100/ON_full tables identical to resultados_largo/.
+Temporary files (_tmp_reg300, _tmp_reg1500, _tmp_reg1500b, _tmp_smoke_control and their logs) are deleted after this verification.
+
+## Regression 3 (TK-78A47FBD55F2): search for the original in two layouts and validation of --outdir
+Changes to experimentos/reparacion_experimento.py (logic, damage and metrics untouched):
+  - Search for the original (_resolve_orig_path): (a) --orig-path if given (exclusive: if it does not exist, error, with no fallback to another path);
+    (b) <project_folder>/sovereign_original/Sovereign_MLP_math_MVP.py; (c) repo root, HERE.parent.parent/Sovereign_MLP_math_MVP.py.
+    If none is found: "ERROR: no se encuentra Sovereign_MLP_math_MVP.py ..." (verbatim script output), exit code 2, no traceback.
+  - Validation of --outdir (_outdir_valido): it must be inside reparacion/ (PROJECT = HERE.parent in both layouts), it cannot be the directory of the original,
+    nor inside it (when the original lives inside the project), and it cannot contain the original.
+  - The run header shows original=<origin> and salida=<folder name> (labels verbatim from the script), with no absolute paths.
+  - No hash validation of the original was added: the script had none, and the request only asked to keep it if it existed.
+Backup taken before the change: outside the project, sha256 de9636a28ac48e41b3124ca8ceb3b5b386de92566f75b00ab4f4f40ffbc4abf2.
+
+Regression 300 (current layout, default values, 8 seeds, levels 50/70/90):
+Command: py -3.13 -X utf8 experimentos/reparacion_experimento.py --outdir experimentos/_tmp_t78_reg300   (duration 89.5 s; header original=sovereign_original/)
+CSV                                 sha256 resultados/                                                sha256 new                                                        status
+acc100_por_ciclo                    685e72cd88c2f2e07b0b12010c862017daa17e4be039835f74cbac41add339cb  685e72cd88c2f2e07b0b12010c862017daa17e4be039835f74cbac41add339cb  OK
+pareado_ON_menos_OFF_por_semilla    ad7df2c6e6486fb6669832583f0cdc59327d7ebdfc22fa31e40ef0edda93caa0  ad7df2c6e6486fb6669832583f0cdc59327d7ebdfc22fa31e40ef0edda93caa0  OK
+pareado_ON_menos_OFF_resumen        8f56d2eb9740337340116195ced3ea16fad7496e7956a7309154d531a17b21da  8f56d2eb9740337340116195ced3ea16fad7496e7956a7309154d531a17b21da  OK
+resumen_nivel                       5435c9d1c83e9fb6f9feb47c3432f292e8afe1cf21f464bdab9bd0d6d9c81592  5435c9d1c83e9fb6f9feb47c3432f292e8afe1cf21f464bdab9bd0d6d9c81592  OK
+resumen_semilla_nivel               2d95afc3be5aae4a6cb15fe43e8930b407115072a4c1b63411177c1c0d8cb83a  2d95afc3be5aae4a6cb15fe43e8930b407115072a4c1b63411177c1c0d8cb83a  OK
+series_ciclo                        84c53aad198c619b3f569a181a3d1d999c644c3a46f49b28297b409ded41ae06  84c53aad198c619b3f569a181a3d1d999c644c3a46f49b28297b409ded41ae06  OK
+=> 6/6 identical
+
+Tests of the published repo layout (temporary copy outside the project: <repo>/reparacion/experimentos/ and <repo>/Sovereign_MLP_math_MVP.py; deleted afterwards):
+  A) --quick: exit 0, header original=repo root, results in reparacion/experimentos/resultados_quick (16.9 s).
+  B) --quick --outdir outside reparacion/ (<repo>/fuera): rejected, exit 2: "--outdir debe quedar dentro de la carpeta reparacion/ ..." (verbatim script output).
+  C) --quick --outdir <repo> (directory of the original): rejected, exit 2.
+Case with no original (temporary copy with reparacion/experimentos/ and no Sovereign_MLP_math_MVP.py): exit 2,
+  "ERROR: no se encuentra Sovereign_MLP_math_MVP.py. Buscado en: sovereign_original/ ... y en la raiz del repo ..." (verbatim script output, no traceback).
+Case --orig-path nonexistent: exit 2, "ERROR: --orig-path no es un archivo existente: ..." (verbatim script output).
+Case --orig-path valid (current layout, --quick --post-cycles 5 --niveles 70): exit 0, header original=--orig-path.
+
+Cleanup: regression temporaries and repo-layout temporaries deleted, __pycache__ removed (none left),
+  sovereign_original/ unchanged (git status shows no changes). The backup is kept outside the project.
+
+## Regression 4: long horizon with the final script
+Command: py -3.13 -X utf8 experimentos/reparacion_experimento.py --post-cycles 1500 --niveles 70 90 --outdir experimentos/tmp_regresion4   (duration 451.6 s; 4 arms OFF/ON100/ON_full/CTRL_OFF, 8 seeds)
+Reference: experimentos/resultados_largo/ (read only)
+Hash table:
+CSV                                 sha256 reference                                                  sha256 new                                                        status
+acc100_por_ciclo                    28ce87191d53bdad31969a947aabf855be336f98e84a055f9d16bfb757875cae  28ce87191d53bdad31969a947aabf855be336f98e84a055f9d16bfb757875cae  OK
+pareado_ON_menos_OFF_por_semilla    3774dc7ff00e4a8f8477d785f3bc28812e9e6a9b6eebcab3ffdf2da07961bc56  3774dc7ff00e4a8f8477d785f3bc28812e9e6a9b6eebcab3ffdf2da07961bc56  OK
+pareado_ON_menos_OFF_resumen        bc9447796811c6fc942c500dc19b6d54fb300ce6fd7ae45b89f1c5b83b8231e7  bc9447796811c6fc942c500dc19b6d54fb300ce6fd7ae45b89f1c5b83b8231e7  OK
+resumen_nivel                       236fd45178b6dd409393043861d08d86cdc057b4f79568dc1ed86b29d3bd152c  236fd45178b6dd409393043861d08d86cdc057b4f79568dc1ed86b29d3bd152c  OK
+resumen_semilla_nivel               2b75fd633ff3c0ff86596f9d390bb8c132bb4d41bdd5177ae0a0eb267a5c17fd  2b75fd633ff3c0ff86596f9d390bb8c132bb4d41bdd5177ae0a0eb267a5c17fd  OK
+series_ciclo                        450406c47a9d21e6241efa4d32df0e8431e932e3d09a10f66b3a67e27b6f2b6e  450406c47a9d21e6241efa4d32df0e8431e932e3d09a10f66b3a67e27b6f2b6e  OK
+=> 6/6 identical

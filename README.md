@@ -79,3 +79,16 @@ The MVP demonstrates that the three Sovereigns can successfully supervise connec
 ```bash
 python Sovereign_MLP_math_MVP.py --test
 python Sovereign_MLP_math_MVP.py --seeds 3 --cycles-per-task 150 --replay-cycles 150 --test --out Sovereign_MLP_math_MVP_results.json
+```
+
+## Recovery After Massive Damage (Tested)
+
+Sovereign's recovery mechanism (`start_recovery` / `_recovery_step`) has been tested after massive neuron loss (50, 70 and 90 %), with 8 seeds and controls without recovery and without damage.
+
+- At 50 % damage and 300 cycles, recovery improves accuracy by +5.4 points (8/8 seeds, sign test p ≈ 0.008).
+- At 90 % damage and 1500 cycles, the full recovery variant recovers +23.7 points more than the network without recovery (8/8 seeds, p = 0.0078).
+- Superiority over an undamaged network trained the same way was not demonstrated.
+- At 90 % damage, the network without recovery only regains its structure when the CREATE mechanism is active; without CREATE it does not recover.
+- Limitations: n = 8 seeds and no correction for multiple comparisons.
+
+Results, details and how to reproduce them: [reparacion/README.md](reparacion/README.md).

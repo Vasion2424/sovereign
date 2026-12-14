@@ -1,0 +1,232 @@
+=== largo_meseta.py: horizonte largo, pendiente de meseta con IC ===
+Base: <carpeta_proyecto>
+
+SHA256 al empezar:
+  28ce87191d53bdad31969a947aabf855be336f98e84a055f9d16bfb757875cae  experimentos/resultados_largo/acc100_por_ciclo.csv
+  2b75fd633ff3c0ff86596f9d390bb8c132bb4d41bdd5177ae0a0eb267a5c17fd  experimentos/resultados_largo/resumen_semilla_nivel.csv
+  6cfb03a5a6caaf42836da1e9887424f4fdbac000bd79e37f924ab0c46f219272  notas/02b_horizonte_largo.md
+
+Series: 64 (nivel x brazo x semilla), ciclos 0..1500, semillas [31, 47, 59, 71, 83, 97, 109, 127]
+Brazos analizados: OFF, ON100, ON_full. (CTRL_OFF presente en el CSV, fuera del encargo.)
+
+Chequeo: ON100 == ON_full en nivel 70 (max |dif| sobre semillas y ciclos): 0
+
+====================================================================================================
+(a)(b) PENDIENTES POR 100 CICLOS (pp de acc100) E IC 95 %
+====================================================================================================
+Pendiente = 1e4 x pendiente por ciclo en unidades de acc100 (acc 0-1 -> pp por 100 ciclos).
+IC t: media de la curva (gl = n-2 = 299). IC AR: IC t con varianza x (1+rho)/(1-rho).
+IC boot: bootstrap entre semillas (n = 8, B = 10000, semilla 20261213) sobre pendientes por semilla.
+IC t8: t de Student sobre pendientes por semilla (gl = 7), como referencia.
+Nivel final = media entre semillas de acc100 en ciclo 1500.
+
+--- nivel 70 %  |  brazo OFF  |  tramo 900-1200  (n = 301 ciclos)
+  media de curva : pend +0.305 pp/100c | IC t [+0.222, +0.388] | rho1 residuos = 0.939 | IC AR [-0.162, +0.772]
+  por semilla    : s31=+1.845 s47=+1.590 s59=-0.318 s71=+0.711 s83=-3.903 s97=-0.893 s109=+3.130 s127=+0.279
+  media semillas : +0.305 pp/100c (sd 2.128) | IC boot [-1.152, +1.581] | IC t8 [-1.474, +2.084] | rho1 medio por semilla = 0.913
+  sin s47        : media +0.122 pp/100c
+  (b) IC boot incluye 0: SI | ganancia 300c = +0.916 pp [-3.455, +4.742] = +2.05 % del nivel final (44.75 pp)
+  clasificacion  : plana
+
+--- nivel 70 %  |  brazo OFF  |  tramo 1200-1500  (n = 301 ciclos)
+  media de curva : pend +0.365 pp/100c | IC t [+0.319, +0.410] | rho1 residuos = 0.932 | IC AR [+0.121, +0.608]
+  por semilla    : s31=-0.522 s47=+0.659 s59=+2.204 s71=+0.196 s83=+4.048 s97=-0.115 s109=-3.674 s127=+0.121
+  media semillas : +0.365 pp/100c (sd 2.218) | IC boot [-1.089, +1.774] | IC t8 [-1.490, +2.219] | rho1 medio por semilla = 0.896
+  sin s47        : media +0.323 pp/100c
+  (b) IC boot incluye 0: SI | ganancia 300c = +1.094 pp [-3.267, +5.322] = +2.44 % del nivel final (44.75 pp)
+  clasificacion  : ambigua
+
+--- nivel 70 %  |  brazo ON100  |  tramo 900-1200  (n = 301 ciclos)
+  media de curva : pend +0.250 pp/100c | IC t [+0.199, +0.301] | rho1 residuos = 0.960 | IC AR [-0.107, +0.607]
+  por semilla    : s31=+0.301 s47=+0.412 s59=+0.564 s71=+0.146 s83=-0.366 s97=-0.861 s109=+2.101 s127=-0.295
+  media semillas : +0.250 pp/100c (sd 0.884) | IC boot [-0.270, +0.877] | IC t8 [-0.489, +0.990] | rho1 medio por semilla = 0.908
+  sin s47        : media +0.227 pp/100c
+  (b) IC boot incluye 0: SI | ganancia 300c = +0.751 pp [-0.809, +2.632] = +1.59 % del nivel final (47.29 pp)
+  clasificacion  : plana
+
+--- nivel 70 %  |  brazo ON100  |  tramo 1200-1500  (n = 301 ciclos)
+  media de curva : pend -0.022 pp/100c | IC t [-0.057, +0.013] | rho1 residuos = 0.874 | IC AR [-0.156, +0.112]
+  por semilla    : s31=-0.182 s47=+0.088 s59=-0.389 s71=-0.047 s83=+0.020 s97=+0.001 s109=+0.465 s127=-0.132
+  media semillas : -0.022 pp/100c (sd 0.246) | IC boot [-0.171, +0.147] | IC t8 [-0.228, +0.184] | rho1 medio por semilla = 0.884
+  sin s47        : media -0.038 pp/100c
+  (b) IC boot incluye 0: SI | ganancia 300c = -0.066 pp [-0.514, +0.440] = -0.14 % del nivel final (47.29 pp)
+  clasificacion  : plana
+
+--- nivel 70 %  |  brazo ON_full  |  tramo 900-1200  (n = 301 ciclos)
+  media de curva : pend +0.250 pp/100c | IC t [+0.199, +0.301] | rho1 residuos = 0.960 | IC AR [-0.107, +0.607]
+  por semilla    : s31=+0.301 s47=+0.412 s59=+0.564 s71=+0.146 s83=-0.366 s97=-0.861 s109=+2.101 s127=-0.295
+  media semillas : +0.250 pp/100c (sd 0.884) | IC boot [-0.270, +0.877] | IC t8 [-0.489, +0.990] | rho1 medio por semilla = 0.908
+  sin s47        : media +0.227 pp/100c
+  (b) IC boot incluye 0: SI | ganancia 300c = +0.751 pp [-0.809, +2.632] = +1.59 % del nivel final (47.29 pp)
+  clasificacion  : plana
+
+--- nivel 70 %  |  brazo ON_full  |  tramo 1200-1500  (n = 301 ciclos)
+  media de curva : pend -0.022 pp/100c | IC t [-0.057, +0.013] | rho1 residuos = 0.874 | IC AR [-0.156, +0.112]
+  por semilla    : s31=-0.182 s47=+0.088 s59=-0.389 s71=-0.047 s83=+0.020 s97=+0.001 s109=+0.465 s127=-0.132
+  media semillas : -0.022 pp/100c (sd 0.246) | IC boot [-0.171, +0.147] | IC t8 [-0.228, +0.184] | rho1 medio por semilla = 0.884
+  sin s47        : media -0.038 pp/100c
+  (b) IC boot incluye 0: SI | ganancia 300c = -0.066 pp [-0.514, +0.440] = -0.14 % del nivel final (47.29 pp)
+  clasificacion  : plana
+
+--- nivel 90 %  |  brazo OFF  |  tramo 900-1200  (n = 301 ciclos)
+  media de curva : pend +0.830 pp/100c | IC t [+0.699, +0.961] | rho1 residuos = 0.954 | IC AR [-0.020, +1.681]
+  por semilla    : s31=-1.651 s47=-3.460 s59=+5.150 s71=+2.666 s83=-0.493 s97=-2.602 s109=+2.788 s127=+4.242
+  media semillas : +0.830 pp/100c (sd 3.286) | IC boot [-1.285, +2.990] | IC t8 [-1.917, +3.578] | rho1 medio por semilla = 0.953
+  sin s47        : media +1.443 pp/100c
+  (b) IC boot incluye 0: SI | ganancia 300c = +2.491 pp [-3.856, +8.971] = +5.62 % del nivel final (44.29 pp)
+  clasificacion  : ambigua
+
+--- nivel 90 %  |  brazo OFF  |  tramo 1200-1500  (n = 301 ciclos)
+  media de curva : pend -0.035 pp/100c | IC t [-0.118, +0.048] | rho1 residuos = 0.956 | IC AR [-0.590, +0.520]
+  por semilla    : s31=-0.034 s47=-1.101 s59=-3.210 s71=+2.130 s83=+0.673 s97=+1.932 s109=-3.418 s127=+2.748
+  media semillas : -0.035 pp/100c (sd 2.374) | IC boot [-1.634, +1.456] | IC t8 [-2.020, +1.950] | rho1 medio por semilla = 0.936
+  sin s47        : media +0.117 pp/100c
+  (b) IC boot incluye 0: SI | ganancia 300c = -0.105 pp [-4.901, +4.369] = -0.24 % del nivel final (44.29 pp)
+  clasificacion  : plana
+
+--- nivel 90 %  |  brazo ON100  |  tramo 900-1200  (n = 301 ciclos)
+  media de curva : pend -1.639 pp/100c | IC t [-1.843, -1.435] | rho1 residuos = 0.979 | IC AR [-3.601, +0.323]
+  por semilla    : s31=+1.875 s47=-0.091 s59=-0.881 s71=-9.005 s83=-6.898 s97=-0.252 s109=+1.432 s127=+0.710
+  media semillas : -1.639 pp/100c (sd 4.037) | IC boot [-4.404, +0.692] | IC t8 [-5.014, +1.737] | rho1 medio por semilla = 0.917
+  sin s47        : media -1.860 pp/100c
+  (b) IC boot incluye 0: SI | ganancia 300c = -4.916 pp [-13.212, +2.077] = -10.30 % del nivel final (47.71 pp)
+  clasificacion  : ambigua
+
+--- nivel 90 %  |  brazo ON100  |  tramo 1200-1500  (n = 301 ciclos)
+  media de curva : pend +0.748 pp/100c | IC t [+0.717, +0.778] | rho1 residuos = 0.878 | IC AR [+0.627, +0.868]
+  por semilla    : s31=-1.082 s47=+0.212 s59=+1.032 s71=+2.218 s83=+3.190 s97=+0.491 s109=+0.475 s127=-0.556
+  media semillas : +0.748 pp/100c (sd 1.398) | IC boot [-0.103, +1.673] | IC t8 [-0.421, +1.916] | rho1 medio por semilla = 0.866
+  sin s47        : media +0.824 pp/100c
+  (b) IC boot incluye 0: SI | ganancia 300c = +2.243 pp [-0.308, +5.019] = +4.70 % del nivel final (47.71 pp)
+  clasificacion  : ambigua
+
+--- nivel 90 %  |  brazo ON_full  |  tramo 900-1200  (n = 301 ciclos)
+  media de curva : pend -0.753 pp/100c | IC t [-0.825, -0.681] | rho1 residuos = 0.956 | IC AR [-1.229, -0.277]
+  por semilla    : s31=-0.076 s47=+0.132 s59=+0.325 s71=-8.604 s83=+0.952 s97=+0.543 s109=+0.614 s127=+0.092
+  media semillas : -0.753 pp/100c (sd 3.189) | IC boot [-3.063, +0.538] | IC t8 [-3.419, +1.914] | rho1 medio por semilla = 0.885
+  sin s47        : media -0.879 pp/100c
+  (b) IC boot incluye 0: SI | ganancia 300c = -2.258 pp [-9.190, +1.614] = -4.14 % del nivel final (54.54 pp)
+  clasificacion  : ambigua
+
+--- nivel 90 %  |  brazo ON_full  |  tramo 1200-1500  (n = 301 ciclos)
+  media de curva : pend +0.707 pp/100c | IC t [+0.669, +0.745] | rho1 residuos = 0.916 | IC AR [+0.526, +0.888]
+  por semilla    : s31=+0.141 s47=-0.407 s59=+1.239 s71=+6.052 s83=-0.615 s97=-0.403 s109=+0.145 s127=-0.495
+  media semillas : +0.707 pp/100c (sd 2.241) | IC boot [-0.344, +2.348] | IC t8 [-1.166, +2.581] | rho1 medio por semilla = 0.836
+  sin s47        : media +0.866 pp/100c
+  (b) IC boot incluye 0: SI | ganancia 300c = +2.122 pp [-1.032, +7.044] = +3.89 % del nivel final (54.54 pp)
+  clasificacion  : ambigua
+
+====================================================================================================
+(d) VEREDICTO DE 'MESETA DESDE ~900 CICLOS' (criterio: ver cabecera)
+====================================================================================================
+  nivel 70 % OFF     : tramo 900-1200 = plana    | tramo 1200-1500 = ambigua  -> NO SOSTENIDA
+  nivel 70 % ON100   : tramo 900-1200 = plana    | tramo 1200-1500 = plana    -> SOSTENIDA
+  nivel 70 % ON_full : tramo 900-1200 = plana    | tramo 1200-1500 = plana    -> SOSTENIDA
+  nivel 90 % OFF     : tramo 900-1200 = ambigua  | tramo 1200-1500 = plana    -> PARCIAL (plana solo desde 1200)
+  nivel 90 % ON100   : tramo 900-1200 = ambigua  | tramo 1200-1500 = ambigua  -> NO SOSTENIDA
+  nivel 90 % ON_full : tramo 900-1200 = ambigua  | tramo 1200-1500 = ambigua  -> NO SOSTENIDA
+
+Sensibilidad s47 (ON_full, nivel 90): media de pendientes sin la semilla 47 en 1200-1500 = +0.866 pp/100c; con ella = +0.707 pp/100c
+  s47 70 % OFF      media acc100 900-1200 = 0.3450, 1201-1500 = 0.3718
+  s47 70 % ON100    media acc100 900-1200 = 0.3929, 1201-1500 = 0.3949
+  s47 70 % ON_full  media acc100 900-1200 = 0.3929, 1201-1500 = 0.3949
+  s47 90 % OFF      media acc100 900-1200 = 0.5011, 1201-1500 = 0.4446
+  s47 90 % ON100    media acc100 900-1200 = 0.5480, 1201-1500 = 0.5490
+  s47 90 % ON_full  media acc100 900-1200 = 0.5892, 1201-1500 = 0.5817
+
+====================================================================================================
+(c) RECALCULO DE LA TABLA DE MESETA Y DE LA TABLA DE 02b
+====================================================================================================
+
+Tabla por semilla (02b sec. 3) vs recalculo vs resumen_semilla_nivel.csv:
+ niv brazo     sem      pre      fin     rec%    c90 |     nota  res.c90 | estado
+  70 OFF        31   0.4267   0.4367   102.34    561 |      561      561 | OK
+  70 OFF        47   0.3767   0.3833   101.77    277 |      277      277 | OK
+  70 OFF        59   0.3800   0.4267   112.28     33 |       33       33 | OK
+  70 OFF        71   0.4767   0.5100   106.99    254 |      254      254 | OK
+  70 OFF        83   0.5867   0.5033    85.80    520 |      520      520 | OK
+  70 OFF        97   0.4900   0.4633    94.56    584 |      584      584 | OK
+  70 OFF       109   0.4167   0.3967    95.20    259 |      259      259 | OK
+  70 OFF       127   0.4767   0.4600    96.50    659 |      659      659 | OK
+  70 ON100      31   0.4267   0.4400   103.13    583 |      583      583 | OK
+  70 ON100      47   0.3767   0.4000   106.19    183 |      183      183 | OK
+  70 ON100      59   0.3800   0.4167   109.65     33 |       33       33 | OK
+  70 ON100      71   0.4767   0.5133   107.69    240 |      240      240 | OK
+  70 ON100      83   0.5867   0.5300    90.34    640 |      640      640 | OK
+  70 ON100      97   0.4900   0.5100   104.08    371 |      371      371 | OK
+  70 ON100     109   0.4167   0.4867   116.80    183 |      183      183 | OK
+  70 ON100     127   0.4767   0.4867   102.10    207 |      207      207 | OK
+  70 ON_full    31   0.4267   0.4400   103.13    583 |      583      583 | OK
+  70 ON_full    47   0.3767   0.4000   106.19    183 |      183      183 | OK
+  70 ON_full    59   0.3800   0.4167   109.65     33 |       33       33 | OK
+  70 ON_full    71   0.4767   0.5133   107.69    240 |      240      240 | OK
+  70 ON_full    83   0.5867   0.5300    90.34    640 |      640      640 | OK
+  70 ON_full    97   0.4900   0.5100   104.08    371 |      371      371 | OK
+  70 ON_full   109   0.4167   0.4867   116.80    183 |      183      183 | OK
+  70 ON_full   127   0.4767   0.4867   102.10    207 |      207      207 | OK
+  90 OFF        31   0.4267   0.4833   113.28    671 |      671      671 | OK
+  90 OFF        47   0.3767   0.4300   114.16    701 |      701      701 | OK
+  90 OFF        59   0.3800   0.2867    75.44   1110 |     1110     1110 | OK
+  90 OFF        71   0.4767   0.5000   104.90    844 |      844      844 | OK
+  90 OFF        83   0.5867   0.4467    76.14     no |       no       no | OK
+  90 OFF        97   0.4900   0.5233   106.80    737 |      737      737 | OK
+  90 OFF       109   0.4167   0.4133    99.20    902 |      902      902 | OK
+  90 OFF       127   0.4767   0.4600    96.50    979 |      979      979 | OK
+  90 ON100      31   0.4267   0.5433   127.34    586 |      586      586 | OK
+  90 ON100      47   0.3767   0.5500   146.02    365 |      365      365 | OK
+  90 ON100      59   0.3800   0.3800   100.00    583 |      583      583 | OK
+  90 ON100      71   0.4767   0.4233    88.81    486 |      486      486 | OK
+  90 ON100      83   0.5867   0.4133    70.45    828 |      828      828 | OK
+  90 ON100      97   0.4900   0.5367   109.52    403 |      403      403 | OK
+  90 ON100     109   0.4167   0.5033   120.80    745 |      745      745 | OK
+  90 ON100     127   0.4767   0.4667    97.90    868 |      868      868 | OK
+  90 ON_full    31   0.4267   0.6267   146.88    477 |      477      477 | OK
+  90 ON_full    47   0.3767   0.5800   153.98    301 |      301      301 | OK
+  90 ON_full    59   0.3800   0.4333   114.04    535 |      535      535 | OK
+  90 ON_full    71   0.4767   0.5733   120.28    418 |      418      418 | OK
+  90 ON_full    83   0.5867   0.5600    95.45    453 |      453      453 | OK
+  90 ON_full    97   0.4900   0.5433   110.88    387 |      387      387 | OK
+  90 ON_full   109   0.4167   0.5000   120.00    672 |      672      672 | OK
+  90 ON_full   127   0.4767   0.5467   114.69    591 |      591      591 | OK
+
+Filas por semilla: 48 OK, 0 con discrepancia.
+
+Medias entre semillas (02b sec. 3) vs recalculo:
+  70 % OFF      recalc: rec 99.43 ± 8.21 | fin 0.4475 | alcanza 8/8 | ciclos 393 ± 218 | nota: 99.4 ± 8.2 | 0.4475 | 8/8 | 393 ± 218 -> OK
+  70 % ON100    recalc: rec 105.00 ± 7.53 | fin 0.4729 | alcanza 8/8 | ciclos 305 ± 211 | nota: 105.0 ± 7.5 | 0.4729 | 8/8 | 305 ± 211 -> OK
+  70 % ON_full  recalc: rec 105.00 ± 7.53 | fin 0.4729 | alcanza 8/8 | ciclos 305 ± 211 | nota: 105.0 ± 7.5 | 0.4729 | 8/8 | 305 ± 211 -> OK
+  90 % OFF      recalc: rec 98.30 ± 15.16 | fin 0.4429 | alcanza 7/8 | ciclos 849 ± 160 | nota: 98.3 ± 15.2 | 0.4429 | 7/8 | 849 ± 160 -> OK
+  90 % ON100    recalc: rec 107.61 ± 23.69 | fin 0.4771 | alcanza 8/8 | ciclos 608 ± 190 | nota: 107.6 ± 23.7 | 0.4771 | 8/8 | 608 ± 190 -> OK
+  90 % ON_full  recalc: rec 122.02 ± 19.25 | fin 0.5454 | alcanza 8/8 | ciclos 479 ± 118 | nota: 122.0 ± 19.2 | 0.5454 | 8/8 | 479 ± 118 -> OK
+
+Medias: 6 OK, 0 con discrepancia.
+
+Tabla de meseta (02b sec. 6): media ultimos 300 (1201-1500) vs anteriores 300 (901-1200), signos por semilla:
+  70 % OFF      recalc: 0.4427 / 0.4396 / +0.0031 / + + - - - - + + | nota: 0.4427 / 0.4396 / +0.0031 / + + - - - - + + -> OK
+  70 % ON100    recalc: 0.4747 / 0.4729 / +0.0018 / + + + - + + - - | nota: 0.4747 / 0.4729 / +0.0018 / + + + - + + - - -> OK
+  70 % ON_full  recalc: 0.4747 / 0.4729 / +0.0018 / + + + - + + - - | nota: 0.4747 / 0.4729 / +0.0018 / + + + - + + - - -> OK
+  90 % OFF      recalc: 0.4475 / 0.4495 / -0.0020 / - - + + - + + + | nota: 0.4475 / 0.4495 / -0.0020 / - - + + - + + + -> OK
+  90 % ON100    recalc: 0.4688 / 0.4904 / -0.0216 / - + + - - + + + | nota: 0.4688 / 0.4904 / -0.0216 / - + + - - + + + -> OK
+  90 % ON_full  recalc: 0.5363 / 0.5400 / -0.0036 / - - + - - + + - | nota: 0.5363 / 0.5400 / -0.0036 / - - + - - + + - -> OK
+
+Meseta: 6 OK, 0 con discrepancia.
+
+Banda estricta: IC boot de la ganancia en 300 ciclos dentro de +-1 pp (ambos extremos):
+  nivel 70 % OFF      tramo 900-1200: IC ganancia [-3.46, +4.74] pp -> NO concluyente
+  nivel 70 % OFF      tramo 1200-1500: IC ganancia [-3.27, +5.32] pp -> NO concluyente
+  nivel 70 % ON100    tramo 900-1200: IC ganancia [-0.81, +2.63] pp -> NO concluyente
+  nivel 70 % ON100    tramo 1200-1500: IC ganancia [-0.51, +0.44] pp -> estrecho
+  nivel 70 % ON_full  tramo 900-1200: IC ganancia [-0.81, +2.63] pp -> NO concluyente
+  nivel 70 % ON_full  tramo 1200-1500: IC ganancia [-0.51, +0.44] pp -> estrecho
+  nivel 90 % OFF      tramo 900-1200: IC ganancia [-3.86, +8.97] pp -> NO concluyente
+  nivel 90 % OFF      tramo 1200-1500: IC ganancia [-4.90, +4.37] pp -> NO concluyente
+  nivel 90 % ON100    tramo 900-1200: IC ganancia [-13.21, +2.08] pp -> NO concluyente
+  nivel 90 % ON100    tramo 1200-1500: IC ganancia [-0.31, +5.02] pp -> NO concluyente
+  nivel 90 % ON_full  tramo 900-1200: IC ganancia [-9.19, +1.61] pp -> NO concluyente
+  nivel 90 % ON_full  tramo 1200-1500: IC ganancia [-1.03, +7.04] pp -> NO concluyente
+
+SHA256 al terminar:
+  28ce87191d53bdad31969a947aabf855be336f98e84a055f9d16bfb757875cae  experimentos/resultados_largo/acc100_por_ciclo.csv
+  2b75fd633ff3c0ff86596f9d390bb8c132bb4d41bdd5177ae0a0eb267a5c17fd  experimentos/resultados_largo/resumen_semilla_nivel.csv
+  6cfb03a5a6caaf42836da1e9887424f4fdbac000bd79e37f924ab0c46f219272  notas/02b_horizonte_largo.md
+Comparacion inicio/fin: IGUALES

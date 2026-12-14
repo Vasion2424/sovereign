@@ -1,0 +1,70 @@
+DETERMINISM LOG - repair experiment (TK-E26ED27C703A)
+Run date: 2026-12-13
+Machine: Windows 10 Pro 10.0.19045, 2 cores. Launcher: py -3.13 -X utf8
+
+============================================================
+1. RUNS
+============================================================
+Run A (reference): experimentos/resultados/   (earlier run, 148.0 s according to repair_results.json)
+Run 1:  py -3.13 -X utf8 experimentos/reparacion_experimento.py --outdir experimentos/det_run1
+              - sequential, no parallelism. Finished: "listo en 183.7 s" (verbatim script output)
+Run 2:  py -3.13 -X utf8 experimentos/reparacion_experimento.py --outdir experimentos/det_run2
+              - sequential, after run 1. Finished: "listo en 208.2 s" (verbatim script output)
+
+Note: the wall-clock times of the two new runs differ from the reference (148 s)
+(cause not verified; the time does not affect the analytical results).
+
+============================================================
+2. SHA-256 OF THE CSV AND JSON FILES
+============================================================
+File                                  resultados/ (reference)                                                 det_run1                                                              det_run2
+-----------------------------------   ----------------------------------------------------------------   ----------------------------------------------------------------   ----------------------------------------------------------------
+acc100_por_ciclo.csv                  685e72cd88c2f2e07b0b12010c862017daa17e4be039835f74cbac41add339cb   685e72cd88c2f2e07b0b12010c862017daa17e4be039835f74cbac41add339cb   685e72cd88c2f2e07b0b12010c862017daa17e4be039835f74cbac41add339cb
+pareado_ON_menos_OFF_por_semilla.csv  ad7df2c6e6486fb6669832583f0cdc59327d7ebdfc22fa31e40ef0edda93caa0   ad7df2c6e6486fb6669832583f0cdc59327d7ebdfc22fa31e40ef0edda93caa0   ad7df2c6e6486fb6669832583f0cdc59327d7ebdfc22fa31e40ef0edda93caa0
+pareado_ON_menos_OFF_resumen.csv      8f56d2eb9740337340116195ced3ea16fad7496e7956a7309154d531a17b21da   8f56d2eb9740337340116195ced3ea16fad7496e7956a7309154d531a17b21da   8f56d2eb9740337340116195ced3ea16fad7496e7956a7309154d531a17b21da
+resumen_nivel.csv                     5435c9d1c83e9fb6f9feb47c3432f292e8afe1cf21f464bdab9bd0d6d9c81592   5435c9d1c83e9fb6f9feb47c3432f292e8afe1cf21f464bdab9bd0d6d9c81592   5435c9d1c83e9fb6f9feb47c3432f292e8afe1cf21f464bdab9bd0d6d9c81592
+resumen_semilla_nivel.csv             2d95afc3be5aae4a6cb15fe43e8930b407115072a4c1b63411177c1c0d8cb83a   2d95afc3be5aae4a6cb15fe43e8930b407115072a4c1b63411177c1c0d8cb83a   2d95afc3be5aae4a6cb15fe43e8930b407115072a4c1b63411177c1c0d8cb83a
+series_ciclo.csv                      84c53aad198c619b3f569a181a3d1d999c644c3a46f49b28297b409ded41ae06   84c53aad198c619b3f569a181a3d1d999c644c3a46f49b28297b409ded41ae06   84c53aad198c619b3f569a181a3d1d999c644c3a46f49b28297b409ded41ae06
+repair_results.json                   7fd7c32ebfaf8f7a2f42d10bce148c4a8b86d928b1f881f5a28d08bd37700a84   b58313204266136d9c6eacb76c9b78eb0c37b80c620c07fca9cc4f5a46cdb246   ffc1f240b7d9778fb98c4923f8c747cf9782b456f1550dad29c15031cd6cf926
+
+Result per file:
+- The 6 CSV files: IDENTICAL (byte for byte) in reference, det_run1 and det_run2.
+- repair_results.json: the hashes DIFFER in all three runs.
+
+============================================================
+3. CAUSE OF THE DIFFERENCE IN repair_results.json
+============================================================
+The complete JSON structures were compared (recursive field-by-field diff, no field excluded):
+- reference vs det_run1: the ONLY different field = "tiempo_s" (148.0 vs 183.7).
+- det_run1 vs det_run2:  the ONLY different field = "tiempo_s" (183.7 vs 208.2).
+All other fields (config, validacion_publicada, zonas, diagnostico_zona_por_defecto,
+resumen_semilla_nivel, resumen_nivel, pareado_resumen, pareado_por_semilla) are identical.
+The different hash is due only to the wall-clock time field, which the script writes to the JSON.
+It is not a difference in results.
+
+The PNG files (fig_*.png) exist in det_run1 and det_run2 but were NOT compared by hash:
+the task asked for the CSV and JSON files.
+
+============================================================
+4. DECISION ON CLEANUP
+============================================================
+The instruction was to delete det_run1 and det_run2 IF the hashes matched those in resultados/.
+The 6 CSV files match; repair_results.json does not match by hash (only by tiempo_s).
+Because the literal condition is not met, det_run1 and det_run2 were NOT deleted.
+They are left for the operator to decide. They can be deleted safely if the above is accepted.
+
+============================================================
+5. VERDICT
+============================================================
+DETERMINISM CONFIRMED for all analytical results: 3 runs (reference + 2 new)
+produce byte-identical CSV files and JSON files identical except for the run time.
+
+============================================================
+FINAL NOTE (TK-C28ED755DD1E, 2026-12-14)
+Appended at the end. The previous content has not been modified.
+============================================================
+- The folders experimentos/det_run1/ and experimentos/det_run2/ were determinism verification runs (section 1 of this log). They were deleted after their hashes were compared with those in experimentos/resultados/ (section 2). They no longer exist in the project.
+- Section 4 of this log says that det_run1 and det_run2 were not deleted at that time. That decision refers only to the moment the section was written; the later deletion is the one described in this note.
+- The comparison hashes are in notas/03_verificacion_matematica.md, section "d) Hashes SHA-256". That note has no section 4: its numbering is a), b), c), d) and e). This reference corrects the one in the request.
+- Regression log for the import and the current version of the script (sha256 of the CSV files vs. the reference): experimentos/LOG_regresion_import.txt.
+- On repair_results.json: the hashes differ only because of the tiempo_s field (see sections 2 and 3).
